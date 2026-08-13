@@ -1,0 +1,18 @@
+<Project>
+
+  <!-- Central Package Management: every package version lives here, once.
+       No more "three projects on three different Npgsql versions".
+
+       You do NOT hand-edit this file. Run, from the repo root:
+           dotnet add <project> package Npgsql
+       and the CLI writes the PackageVersion entry below for you. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- dotnet add package fills this in. Leave it empty to start. -->
+  </ItemGroup>
+
+</Project>

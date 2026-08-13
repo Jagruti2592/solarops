@@ -1,0 +1,35 @@
+<Project>
+
+  <!-- Applies to every project in the repo. One place to change the rules. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Non-negotiable for this project: the compiler is your first reviewer. -->
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- Analyzers run as part of the build, not as an optional IDE nicety.
+         Interview note: EnforceCodeStyleInBuild is what makes .editorconfig
+         style rules fail CI rather than just underline in the IDE. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- Reproducible builds. ContinuousIntegrationBuild normalises paths in
+         the PDB so a local build and a CI build produce identical output. -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- Test projects: relax the doc/warning rules that only make sense in src. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('Tests'))">
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CA1707</NoWarn> <!-- underscores in test method names are fine -->
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+# CODEOWNERS — path-based automatic reviewer assignment.
+#
+# You are the only owner right now, and that is fine: the point is that the
+# mechanism is real and configured, so when you join a team with a populated
+# CODEOWNERS file you already know exactly how it behaves.
+#
+# Combined with a ruleset that requires review from code owners, this is how
+# large repositories keep ownership meaningful instead of nominal.
+
+*                       @Jagruti2592
+
+# Once the services split in Phase 3, ownership gets interesting:
+# /src/SolarOps.Monitoring/    @monitoring-team
+# /src/SolarOps.Maintenance/   @maintenance-team
+# /deploy/                     @platform-team
+# /docs/adr/                   @Jagruti2592    # ADRs always get read

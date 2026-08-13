@@ -1,0 +1,72 @@
+# The same CI, in Azure Pipelines.
+#
+# You are building it twice on purpose. It costs well under an hour the second
+# time and it is what makes the Azure DevOps <-> GitHub mapping in the playbook
+# stick, so you can walk into either kind of team without a ramp-up story.
+#
+# Set this as a Build Validation branch policy on main (Repos -> Branches ->
+# main -> Branch policies -> Build validation), which is Azure DevOps' exact
+# equivalent of a GitHub required status check.
+
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  buildConfiguration: Release
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  CI: true
+
+stages:
+  - stage: Build
+    displayName: Build & test
+    jobs:
+      - job: BuildTest
+        timeoutInMinutes: 15
+        steps:
+          - checkout: self
+            fetchDepth: 0    # tags, for versioning
+
+          - task: UseDotNet@2
+            displayName: Setup .NET
+            inputs:
+              packageType: sdk
+              useGlobalJson: true
+
+          - task: Cache@2
+            displayName: Cache NuGet
+            inputs:
+              key: 'nuget | "$(Agent.OS)" | **/Directory.Packages.props,**/*.csproj'
+              restoreKeys: 'nuget | "$(Agent.OS)"'
+              path: $(HOME)/.nuget/packages
+
+          - script: dotnet restore
+            displayName: Restore
+
+          - script: dotnet build --configuration $(buildConfiguration) --no-restore
+            displayName: Build
+
+          - script: >
+              dotnet test --configuration $(buildConfiguration) --no-build
+              --logger trx --collect:"XPlat Code Coverage"
+              --results-directory $(Agent.TempDirectory)/TestResults
+            displayName: Test
+
+          - task: PublishTestResults@2
+            displayName: Publish test results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: VSTest
+              testResultsFiles: '**/*.trx'
+              searchFolder: $(Agent.TempDirectory)/TestResults
+
+          - script: dotnet format --verify-no-changes --no-restore
+            displayName: Format check

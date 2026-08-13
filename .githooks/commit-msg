@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Conventional Commits validator.
+#
+# Install once, from the repo root:
+#     git config core.hooksPath .githooks
+#     chmod +x .githooks/commit-msg      # macOS/Linux only
+#
+# Works on Windows via Git Bash, which ships with Git for Windows.
+#
+# Why bother: machine-readable history gives you changelog generation and
+# semver bumps for free, and it makes `git bisect` output meaningful.
+
+msg_file="$1"
+first_line=$(head -n1 "$msg_file")
+
+# Let merge/revert/fixup commits through untouched.
+case "$first_line" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
+esac
+
+types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+pattern="^(${types})(\([a-z0-9._/-]+\))?!?: .{1,}$"
+
+if ! printf '%s' "$first_line" | grep -Eq "$pattern"; then
+  cat >&2 <<EOF
+
+  ✗ Commit message does not follow Conventional Commits.
+
+    Got:      $first_line
+
+    Expected: <type>(<optional scope>): <subject>
+    Types:    feat fix docs style refactor perf test build ci chore revert
+    Breaking: put a ! before the colon, e.g. refactor(sites)!: ...
+
+    Examples:
+      feat(ingest): accept telemetry batches up to 1000 readings
+      fix(auth): validate token audience before issuer
+      chore(deps): bump Npgsql to 9.0.2
+
+EOF
+  exit 1
+fi
+
+subject=${first_line#*: }
+if [ ${#subject} -gt 60 ]; then
+  echo "" >&2
+  echo "  ✗ Subject is ${#subject} chars. Keep it under ~50, hard stop at 60." >&2
+  echo "    Detail belongs in the body, which explains WHY — the diff already" >&2
+  echo "    says what changed." >&2
+  echo "" >&2
+  exit 1
+fi
+
+case "$subject" in
+  *.) echo "  ✗ No trailing period on the subject line." >&2; exit 1 ;;
+esac
+
+# Imperative-mood nudge. A warning, not a block — English is not a regex.
+case "$subject" in
+  Added\ *|added\ *|Adding\ *|adding\ *|Fixed\ *|fixed\ *|Fixes\ *|Updated\ *|updated\ *)
+    echo "  ⚠ Use the imperative: \"add\", not \"added\"/\"adding\"." >&2
+    echo "    Test: \"If applied, this commit will <subject>\"." >&2 ;;
+esac
+
+exit 0

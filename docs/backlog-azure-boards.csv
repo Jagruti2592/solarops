@@ -1,0 +1,93 @@
+Work Item Type,Title,Tags,Iteration Path
+Epic,Phase 1 — Build the monolith properly,phase-1,
+Epic,Phase 2 — Production concerns,phase-2,
+Epic,Phase 3 — Distributed systems,phase-3,
+Epic,Phase 4 — Senior polish and conversion,phase-4,
+Epic,Process & workflow,process,
+Feature,Sites & inverters domain,phase-1,
+Feature,Telemetry ingest,phase-1,
+Feature,Fleet queries,phase-1,
+Feature,Data layer & EF Core,phase-1,
+Feature,Architecture & testing,phase-1,
+User Story,R1.1 Site CRUD with invariants enforced in the aggregate,phase-1,Week 3
+User Story,R1.2 Inverter management with capacity validation,phase-1,Week 3
+User Story,R1.3 Idempotent telemetry batch ingest (up to 1000 readings),phase-1,Week 3
+User Story,"R1.4 Fleet summary endpoint — build as N+1, then fix and document",phase-1,Week 4
+User Story,"R1.5 Cursor-paginated, filterable readings query",phase-1,Week 3
+User Story,R1.6 Anomaly detection domain service raising AnomalyDetected,phase-1,Week 4
+User Story,R1.7 Optimistic concurrency on Site using PostgreSQL xmin,phase-1,Week 4
+User Story,Refactor to vertical slices,phase-1,Week 5
+User Story,Extract Site aggregate with enforced invariants and domain events,phase-1,Week 5
+User Story,ADR-001 vertical slices over layered,phase-1,Week 5
+User Story,ADR-002 no repository over EF Core,phase-1,Week 5
+User Story,ADR-003 readings storage strategy,phase-1,Week 5
+User Story,Domain unit test suite (xUnit),phase-1,Week 6
+User Story,Integration tests against real PostgreSQL via Testcontainers,phase-1,Week 6
+User Story,One slice built strictly test-first,phase-1,Week 6
+Feature,Security & identity,phase-2,
+Feature,Containers & orchestration,phase-2,
+Feature,Caching & resilience,phase-2,
+Feature,Observability,phase-2,
+User Story,R2.1 Three-role authorization incl. resource-based handler for SiteOwner,phase-2,Week 7
+User Story,R2.2 Entra ID with auth-code+PKCE and client-credentials flows,phase-2,Week 7
+User Story,R2.3 Secrets out of source — Secret Manager then Key Vault,phase-2,Week 7
+User Story,"R2.4 Multi-stage Dockerfile, non-root, then Aspire AppHost",phase-2,Week 8
+User Story,R2.5 HybridCache + Redis on fleet summary with measured latency delta,phase-2,Week 9
+User Story,R2.6 Polly resilience pipeline on the weather API dependency,phase-2,Week 9
+User Story,R2.7 Refit typed weather client,phase-2,Week 9
+User Story,R2.8 Serilog + Seq + full OpenTelemetry + Grafana RED dashboard,phase-2,Week 10
+Feature,Service decomposition,phase-3,
+Feature,Messaging & delivery guarantees,phase-3,
+Feature,Kubernetes & delivery,phase-3,
+User Story,R3.1 Extract Maintenance service with its own database,phase-3,Week 11
+User Story,R3.2 gRPC contract between Monitoring and Maintenance,phase-3,Week 11
+User Story,R3.3 RabbitMQ event flow with transactional outbox,phase-3,Week 12
+User Story,R3.3b Idempotent consumer with dedupe store + DLQ handling,phase-3,Week 12
+User Story,R3.4 Dispatch saga with compensating actions at every step,phase-3,Week 13
+User Story,R3.5 Move raw readings to MongoDB (justified in an ADR),phase-3,Week 13
+User Story,R3.6 Nightly performance-ratio BackgroundService with graceful shutdown,phase-3,Week 13
+User Story,R3.7 SignalR live anomaly feed with reconnect backfill,phase-3,Week 13
+User Story,R3.8 Trace context propagated across RabbitMQ,phase-3,Week 13
+User Story,R3.9 Deploy both services to AKS via Helm with correct probes,phase-3,Week 14
+User Story,R3.10 YARP gateway with rate limiting on ingest,phase-3,Week 14
+User Story,R3.11 GitHub Actions pipeline to AKS with OIDC and approval gate,phase-3,Week 15
+User Story,"R3.12 Bicep for AKS, ACR, PostgreSQL, Redis, Key Vault",phase-3,Week 15
+User Story,ADR-004 the service boundary,phase-3,Week 11
+User Story,ADR-005 monorepo or two repositories,phase-3,Week 11
+User Story,ADR-006 saga orchestration vs choreography,phase-3,Week 13
+Feature,Performance,phase-4,
+Feature,AI integration,phase-4,
+Feature,Interview conversion,phase-4,
+User Story,"R4.1 Load-test ingest, find and fix the real bottleneck, record numbers",phase-4,Week 16
+User Story,R4.2 BenchmarkDotNet on the hot path,phase-4,Week 16
+User Story,R4.3 Semantic search over maintenance history (Extensions.AI + pgvector),phase-4,Week 17
+User Story,"R4.4 Architecture doc, full ADR set, README a stranger understands",phase-4,Week 18
+User Story,R4.5 Keep the demo URL live through the interview process,phase-4,Week 18
+User Story,"Six system designs, 40 min each, recorded",phase-4,Week 18
+User Story,Ten STAR stories written from weeks 1-17,phase-4,Week 19
+User Story,Resume and LinkedIn rewritten around outcomes,phase-4,Week 19
+User Story,Three mock interviews,phase-4,Week 19
+User Story,Apply to 20-30 targeted roles,phase-4,Week 20
+Feature,Repo & policy setup,process,
+Feature,PR discipline,process,
+Feature,Release & incident,process,
+User Story,P1.1 Protect main — GitHub ruleset and ADO branch policies,process,Week 0
+User Story,P1.2 Work item per requirement in Azure Boards,process,Week 0
+User Story,"P1.3 Branch naming, Conventional Commits, work item linking",process,Week 1
+User Story,"P1.4 CI on every PR as a required check, in both platforms",process,Week 3
+User Story,P1.5 Every PR under 200 lines with a 24-hour labelled self-review,process,Week 2
+User Story,P1.6 PR template filled in every time incl. Risk & rollout,process,Week 1
+User Story,"P1.7 Weekly peer PR swap, logged",process,Week 1
+User Story,P1.8 Tag v0.1.0 with changelog and written release notes,process,Week 6
+User Story,"P2.1 Secret scanning, push protection, CODEOWNERS",process,Week 7
+User Story,P2.2 CI builds and pushes a container image,process,Week 8
+User Story,P2.3 Environment approval gates in both platforms,process,Week 10
+User Story,P2.4 First feature flag with owner and removal date,process,Week 9
+User Story,P2.5 Tag v1.0.0,process,Week 10
+User Story,P2.6 All 15 git recovery drills complete,process,Week 8
+User Story,P3.17 Rollback drill — kubectl rollout undo and revert-PR,process,Week 14
+User Story,P3.18 Deliberate production incident + blameless postmortem,process,Week 15
+User Story,P3.19 Four written retros and a review-log re-read,process,Week 13
+User Story,P4.1 Performance PRs must carry before/after numbers,process,Week 16
+User Story,P4.3 Hotfix drill against a 60-minute clock,process,Week 20
+User Story,P4.4 Final release tag and clean ADR set,process,Week 20
