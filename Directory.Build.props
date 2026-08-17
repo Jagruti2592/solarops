@@ -24,6 +24,11 @@
 
     <InvariantGlobalization>true</InvariantGlobalization>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <!-- IDE0005 (remove unnecessary usings) needs GenerateDocumentationFile=true
+         to run at all (https://github.com/dotnet/roslyn/issues/41640); since we
+         keep doc generation off, suppress it rather than fighting the analyzer. -->
+    <NoWarn>$(NoWarn);IDE0005</NoWarn>
   </PropertyGroup>
 
   <!-- Test projects: relax the doc/warning rules that only make sense in src. -->
