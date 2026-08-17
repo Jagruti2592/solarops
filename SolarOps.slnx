@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SolarOps.Contracts/SolarOps.Contracts.csproj" />
+    <Project Path="src/SolarOps.Monitoring/SolarOps.Monitoring.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SolarOps.Monitoring.IntegrationTests/SolarOps.Monitoring.IntegrationTests.csproj" />
+    <Project Path="tests/SolarOps.Monitoring.UnitTests/SolarOps.Monitoring.UnitTests.csproj" />
+  </Folder>
+</Solution>
